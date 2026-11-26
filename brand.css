@@ -1,0 +1,140 @@
+/* ── brand.css – Unified Design System ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap');
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0B0C10;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 20px 40px;
+    background-image: radial-gradient(ellipse at 30% 10%, #1A1B2E 0%, #0B0C10 70%);
+}
+
+/* ── Reusable Glassmorphism Card ── */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    padding: 28px 32px;
+    transition: border-color 0.3s ease;
+}
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* ── Unified Buttons ── */
+.btn-primary {
+    background: linear-gradient(135deg, #6C63FF, #3F3D9E);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 60px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.25);
+    font-family: 'Inter', sans-serif;
+}
+.btn-primary:hover {
+    transform: scale(0.97);
+    box-shadow: 0 6px 28px rgba(108, 99, 255, 0.4);
+}
+.btn-primary:active {
+    transform: scale(0.94);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #A0AEC0;
+    padding: 8px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+.btn-ghost.danger:hover {
+    background: rgba(255, 107, 107, 0.12);
+    color: #FF6B6B;
+    border-color: rgba(255, 107, 107, 0.2);
+}
+
+/* ── Unified Inputs & Selects ── */
+.input-dark,
+select.input-dark {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+.input-dark:focus,
+select.input-dark:focus {
+    border-color: #6C63FF;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+}
+.input-dark::placeholder {
+    color: #5A6A8A;
+    font-weight: 400;
+}
+select.input-dark option {
+    background: #1A1B2E;
+    color: #fff;
+}
+
+/* ─── FIX: Dropdown visibility (For Budget Czar & future tools) ─── */
+select.input-dark option,
+select.input-dark optgroup {
+    background: #1A1B2E !important;
+    color: #ffffff !important;
+}
+select.input-dark optgroup {
+    color: #A0AEC0 !important;
+    font-weight: 600 !important;
+}
+select.input-dark {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* ─── The "Signature" Footer ─── */
+.brand-footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    color:  #6C63FF;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 24px;
+}
+.brand-footer strong {
+    color:  #A78BFA;
+    font-weight: 600;
+}
