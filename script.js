@@ -26,7 +26,7 @@
                 if (raw) {
                     try {
                         const data = JSON.parse(raw);
-                        habits = data.habits || [];
+                        habits = sanitizeHabits(data.habits || []);
                         selectedHabitId = data.selectedHabitId || (habits.length > 0 ? habits[0].id : null);
                         habits.forEach(h => {
                             if (!h.dates) h.dates = {};
@@ -61,12 +61,13 @@
                 }
             }
 
-            function saveData() {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    habits: habits,
-                    selectedHabitId: selectedHabitId,
-                }));
-            }
+           function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ habits, selectedHabitId }));
+    } catch (err) {
+        console.error('Could not save data:', err);
+    }
+}
 
             // ── Helpers ──
             function getTodayStr() {
@@ -329,7 +330,7 @@
                 });
                 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                 let monthLabelsHtml = '';
-                for (const key of Object.keys(monthWeekMap).sort()) {
+                for (const key of Object.keys(monthWeekMap)) {
                     const parts = key.split('-');
                     const m = parseInt(parts[1]);
                     const label = monthNames[m];
@@ -344,7 +345,7 @@
                         const week = weeks[col];
                         const cell = week && week[row] ? week[row] : null;
                         if (cell) {
-                            const level = cell.done ? Math.min(Math.floor(Math.random() * 4) + 1, 4) : 0;
+                          
                             // Use fixed level based on a simple hash to keep it consistent per day
                             // Actually, we want it based on frequency, but for simplicity, done=4, not=0.
                             // Let's just use 4 for done, 0 for not.
@@ -442,7 +443,7 @@
                             return;
                         }
                         if (!confirm('This will replace ALL current habits. Continue?')) return;
-                        habits = data.habits;
+                        habits = sanitizeHabits(data.habits);
                         selectedHabitId = data.selectedHabitId || (habits.length > 0 ? habits[0].id : null);
                         habits.forEach(h => {
                             if (!h.dates) h.dates = {};
@@ -499,11 +500,25 @@
             renderHabits();
             renderHeatmap();
 
-            if (!selectedHabitId && habits.length > 0) {
-                selectedHabitId = habits[0].id;
-                saveData();
-                renderHabits();
-                renderHeatmap();
-            }
 
+
+            function sanitizeHabits(list) {
+    return list
+        .filter(h => h && typeof h.id === 'string' && typeof h.name === 'string')
+        .map(h => {
+            const dates = {};
+            if (h.dates && typeof h.dates === 'object') {
+                for (const [k, v] of Object.entries(h.dates)) {
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v === true) dates[k] = true;
+                }
+            }
+            const goal = Number.isInteger(h.weeklyGoal) ? Math.min(Math.max(h.weeklyGoal, 0), 7) : 0;
+            return {
+                id: h.id.replace(/[^\w-]/g, ''),
+                name: h.name.slice(0, 100),
+                dates,
+                weeklyGoal: goal,
+            };
+        });
+}
         })();
